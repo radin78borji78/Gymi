@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NIKAN FUEL STATION</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma,sans-serif;
+}
+
+body{
+background:#050505;
+color:white;
+min-height:100vh;
+}
+
+.hero{
+padding:40px 15px;
+text-align:center;
+border-bottom:1px solid rgba(255,179,0,.25);
+}
+
+.logoN{
+
+font-size:160px;
+font-weight:900;
+line-height:1;
+
+color:#ffb300;
+
+text-shadow:
+0 0 5px #ffb300,
+0 0 15px #ffb300,
+0 0 30px #ffb300,
+0 0 60px #ffb300;
+
+letter-spacing:-10px;
+}
+
+.logoText{
+font-size:48px;
+font-weight:bold;
+letter-spacing:8px;
+color:#d4af37;
+}
+
+.logoSub{
+color:#aaa;
+margin-top:8px;
+font-size:14px;
+letter-spacing:4px;
+}
+
+.slogan{
+margin-top:20px;
+color:#d4af37;
+font-size:15px;
+}
+
+.goldLine{
+width:85%;
+height:3px;
+margin:25px auto;
+background:#d4af37;
+
+box-shadow:
+0 0 10px #d4af37,
+0 0 20px #d4af37;
+}
+
+.featured{
+
+text-align:center;
+font-size:22px;
+color:#d4af37;
+margin:25px 0;
+font-weight:bold;
+
+text-shadow:
+0 0 10px #d4af37;
+}
+
+.section{
+padding:20px;
+}
+
+.sectionTitle{
+
+font-size:28px;
+
+color:#d4af37;
+
+margin-bottom:20px;
+
+text-shadow:
+0 0 10px #d4af37;
+}
+
+.products{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(320px,1fr));
+
+gap:20px;
+}
+
+.product{
+
+background:#111;
+
+border:1px solid rgba(212,175,55,.25);
+
+border-radius:22px;
+
+padding:35px;
+
+text-align:center;
+
+transition:.3s;
+}
+
+.product:hover{
+
+transform:translateY(-5px);
+
+box-shadow:
+0 0 25px rgba(212,175,55,.25);
+}
+
+.productName{
+
+font-size:26px;
+
+margin-bottom:15px;
+}
+
+.productPrice{
+
+color:#ffb300;
+
+font-size:22px;
+
+margin-bottom:20px;
+}
+
+.addBtn{
+
+width:100%;
+
+background:#d4af37;
+
+color:black;
+
+border:none;
+
+border-radius:12px;
+
+padding:14px;
+
+font-size:16px;
+
+font-weight:bold;
+
+cursor:pointer;
+}
+
+.addBtn:hover{
+opacity:.9;
+}
+
+.bottomSpace{
+height:120px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+
+<div class="logoN">N</div>
+
+<div class="logoText">
+NIKAN
+</div>
+
+<div class="logoSub">
+GYM • FUEL STATION
+</div>
+
+<div class="slogan">
+TRAIN HARD • EAT CLEAN • GROW STRONG
+</div>
+
+<div class="goldLine"></div>
+
+</header>
+
+<div class="featured">
+🔥 محبوب‌ترین محصولات باشگاه نیکان 🔥
+</div>
+
+<section class="section">
+
+<h2 class="sectionTitle">
+🥤 نوشیدنی‌ها
+</h2>
+
+<div class="products" id="drinks"></div>
+
+</section>
+
+<section class="section">
+
+<h2 class="sectionTitle">
+🍔 غذاها
+</h2>
+
+<div class="products" id="foods"></div>
+
+</section>
+
+<section class="section">
+
+<h2 class="sectionTitle">
+💪 مکمل و میان‌وعده
+</h2>
+
+<div class="products" id="supplements"></div>
+
+</section>
+
+<section class="section">
+
+<h2 class="sectionTitle">
+🏋️ تجهیزات و بهداشتی
+</h2>
+
+<div class="products" id="accessories"></div>
+
+</section>
+
+<div class="bottomSpace"></div>
+<!-- CART -->
+
+<div class="cartBar">
+
+<div class="cartInfo">
+<span id="cartCount">0 آیتم</span>
+<span id="cartTotal">0 AZN</span>
+</div>
+
+<button class="cartButton" onclick="openCart()">
+🛒 مشاهده سبد
+</button>
+
+</div>
+
+<div class="cartModal" id="cartModal">
+
+<div class="cartBox">
+
+<h2 style="margin-bottom:20px;">
+🛒 سبد خرید
+</h2>
+
+<div id="cartItems"></div>
+
+<div class="finalPrice">
+جمع کل:
+<span id="modalTotal">0</span>
+AZN
+</div>
+
+<button class="orderBtn" onclick="submitOrder()">
+ثبت سفارش
+</button>
+
+<button class="closeBtn" onclick="closeCart()">
+بستن
+</button>
+
+</div>
+
+</div>
+
+<style>
+
+.cartBar{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#111;
+border-top:2px solid #d4af37;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+z-index:999;
+}
+
+.cartInfo{
+display:flex;
+flex-direction:column;
+color:#d4af37;
+font-weight:bold;
+}
+
+.cartButton{
+background:#d4af37;
+color:black;
+border:none;
+padding:12px 18px;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.cartModal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+z-index:1000;
+}
+
+.cartBox{
+background:#111;
+width:92%;
+max-width:600px;
+margin:40px auto;
+padding:20px;
+border-radius:20px;
+border:1px solid #d4af37;
+max-height:85vh;
+overflow:auto;
+}
+
+.cartItem{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:10px 0;
+padding:12px;
+background:#181818;
+border-radius:12px;
+}
+
+.qtyButtons{
+display:flex;
+gap:8px;
+align-items:center;
+}
+
+.qtyButtons button{
+width:32px;
+height:32px;
+border:none;
+border-radius:8px;
+background:#d4af37;
+font-weight:bold;
+cursor:pointer;
+}
+
+.finalPrice{
+margin-top:20px;
+font-size:24px;
+color:#ffb300;
+font-weight:bold;
+}
+
+.orderBtn{
+width:100%;
+margin-top:20px;
+padding:14px;
+border:none;
+background:#d4af37;
+color:black;
+font-weight:bold;
+border-radius:12px;
+cursor:pointer;
+}
+
+.closeBtn{
+width:100%;
+margin-top:10px;
+padding:12px;
+border:none;
+background:#333;
+color:white;
+border-radius:12px;
+cursor:pointer;
+}
+
+</style>
+
+<script>
+
+const drinks = [
+["آب بزرگ",1.5],
+["آب هندوانه",2],
+["آب کوچیک",1],
+["انرژی زا",2.5],
+["قهوه سینگل",2],
+["قهوه دبل",3],
+["نوشابه قوطی",1.5]
+];
+
+const foods = [
+["برنج",2],
+["بسته بندی",1],
+["تخم مرغ",2],
+["تن ماهی",3],
+["جوجه",5],
+["خوراک لوبیا",3],
+["سالاد",2.5],
+["سیب زمینی",2],
+["عدسی",2.5],
+["فدوکس",3],
+["فیله مرغ",5],
+["ماکارونی",3],
+["نودل",2],
+["همبرگر",4]
+];
+
+const supplements = [
+["بادام",3],
+["خرما",2],
+["موز",1.5],
+["میکس آجیل",4],
+["پروتئین بار",3],
+["کره بادام زمینی",3]
+];
+
+const accessories = [
+["اسپری بدن",4],
+["شیکر",5],
+["مام زیر بغل",3],
+["مچ‌بند",2],
+["وازلین",2],
+["ژل واکس",3],
+["کمربند",6]
+];
+
+let cart = {};
+
+function createProducts(list,id){
+
+const box = document.getElementById(id);
+
+list.forEach(item=>{
+
+box.innerHTML += `
+<div class="product">
+<div class="productName">${item[0]}</div>
+<div class="productPrice">${item[1]} AZN</div>
+
+<button
+class="addBtn"
+onclick="addToCart('${item[0]}',${item[1]})">
+افزودن
+</button>
+
+</div>
+`;
+
+});
+
+}
+
+createProducts(drinks,"drinks");
+createProducts(foods,"foods");
+createProducts(supplements,"supplements");
+createProducts(accessories,"accessories");
+
+function addToCart(name,price){
+
+if(!cart[name]){
+cart[name]={price:price,qty:0};
+}
+
+cart[name].qty++;
+
+updateCart();
+
+}
+
+function updateCart(){
+
+let total = 0;
+let count = 0;
+
+const items = document.getElementById("cartItems");
+items.innerHTML="";
+
+for(let name in cart){
+
+const item = cart[name];
+
+total += item.price * item.qty;
+count += item.qty;
+
+items.innerHTML += `
+<div class="cartItem">
+
+<div>
+<b>${name}</b><br>
+${item.price} AZN
+</div>
+
+<div class="qtyButtons">
+
+<button onclick="changeQty('${name}',-1)">-</button>
+
+<span>${item.qty}</span>
+
+<button onclick="changeQty('${name}',1)">+</button>
+
+</div>
+
+</div>
+`;
+
+}
+
+document.getElementById("cartCount").innerText =
+count + " آیتم";
+
+document.getElementById("cartTotal").innerText =
+total.toFixed(2) + " AZN";
+
+document.getElementById("modalTotal").innerText =
+total.toFixed(2);
+
+}
+
+function changeQty(name,val){
+
+cart[name].qty += val;
+
+if(cart[name].qty <= 0){
+delete cart[name];
+}
+
+updateCart();
+
+}
+
+function openCart(){
+document.getElementById("cartModal").style.display="block";
+}
+
+function closeCart(){
+document.getElementById("cartModal").style.display="none";
+}
+
+function submitOrder(){
+
+if(Object.keys(cart).length === 0){
+
+alert("سبد خرید خالی است");
+return;
+
+}
+
+alert("⚠️ لطفاً ابتدا هزینه سفارش را پرداخت کنید");
+
+cart = {};
+
+updateCart();
+
+closeCart();
+
+}
+
+</script>
+
+</body>
+</html>
